@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del Producto - TechStore</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #f0f4ff 0%, #e5e9f7 100%);
+      min-height: 100vh;
+    }
+    .detail-img-box {
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    .detail-img-box img {
+      transition: transform 0.4s ease;
+    }
+    .detail-img-box:hover img {
+      transform: scale(1.08);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de navegación -->
+  <nav class="navbar navbar-dark bg-dark shadow-sm mb-4">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-arrow-left-circle text-info fs-4"></i>
+        <span>Volver al Catálogo</span>
+      </a>
+      <button class="btn btn-outline-info position-relative" onclick="verResumenCarrito()">
+        <i class="bi bi-cart3 me-1"></i> Carrito
+        <span id="contador-carrito" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+          0
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Contenedor donde app.js pintará los detalles del producto seleccionado -->
+  <main class="container my-5">
+    <div id="contenedor-detalle"></div>
+  </main>
+
+  <!-- Notificación flotante -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toastCarrito" class="toast align-items-center text-bg-success border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body fw-semibold" id="toastMensaje">
+          Producto añadido al carrito.
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
